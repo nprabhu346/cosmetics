@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aurelia Wellness & Spa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Scoped Wellness Template Styles (aws-*) */
+    .aws-root {
+      --aws-bg: #faf8f5;
+      --aws-surface: #ffffff;
+      --aws-surface-alt: #f2ede4;
+      --aws-primary: #2c4c3b;
+      --aws-primary-dark: #1d3528;
+      --aws-accent: #b88a44;
+      --aws-text: #1f2421;
+      --aws-muted: #5c6660;
+      --aws-border: #e5dec9;
+      --aws-radius: 12px;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--aws-text);
+      background-color: var(--aws-bg);
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    .aws-root *, .aws-root *::before, .aws-root *::after {
+      box-sizing: inherit;
+    }
+
+    .aws-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .aws-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--aws-primary-dark);
+      margin: 0 0 16px;
+    }
+
+    .aws-eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--aws-accent);
+      margin-bottom: 10px;
+    }
+
+    .aws-btn {
+      display: inline-block;
+      padding: 13px 28px;
+      background-color: var(--aws-primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      border-radius: 6px;
+      border: 1px solid var(--aws-primary);
+      transition: background-color 0.25s ease, transform 0.2s ease;
+      cursor: pointer;
+    }
+
+    .aws-btn:hover {
+      background-color: var(--aws-primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .aws-btn-outline {
+      background-color: transparent;
+      color: #ffffff;
+      border-color: #ffffff;
+    }
+
+    .aws-btn-outline:hover {
+      background-color: #ffffff;
+      color: var(--aws-primary-dark);
+    }
+
+    .aws-section {
+      padding: 80px 0;
+    }
+
+    .aws-section-alt {
+      background-color: var(--aws-surface-alt);
+    }
+
+    .aws-section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 50px;
+    }
+
+    .aws-section-header h2 {
+      font-size: 2.5rem;
+    }
+
+    .aws-section-header p {
+      color: var(--aws-muted);
+      margin: 0;
+    }
+
+    /* 1. Hero Banner */
+    .aws-hero {
+      position: relative;
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(rgba(22, 36, 28, 0.62), rgba(22, 36, 28, 0.72)),
+                  url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: #ffffff;
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    .aws-hero-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .aws-hero h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin: 0 0 20px;
+      color: #ffffff;
+    }
+
+    .aws-hero p {
+      font-size: 1.1rem;
+      color: #eae6df;
+      margin: 0 auto 32px;
+      max-width: 600px;
+    }
+
+    .aws-hero-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* 2. Welcome Section (Left Image, Right Content) */
+    .aws-welcome-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .aws-welcome-img-wrap {
+      position: relative;
+      border-radius: var(--aws-radius);
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .aws-welcome-img-wrap img {
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .aws-welcome-content h2 {
+      font-size: 2.4rem;
+    }
+
+    .aws-welcome-content p {
+      color: var(--aws-muted);
+      margin-bottom: 18px;
+    }
+
+    .aws-welcome-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 26px 0 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--aws-border);
+    }
+
+    .aws-highlight-item strong {
+      display: block;
+      font-size: 1.4rem;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--aws-primary);
+    }
+
+    .aws-highlight-item span {
+      font-size: 0.88rem;
+      color: var(--aws-muted);
+    }
+
+    /* 3. Onboarding / Joining Procedure (6 Blocks) */
+    .aws-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .aws-step-card {
+      background: var(--aws-surface);
+      border: 1px solid var(--aws-border);
+      border-radius: var(--aws-radius);
+      padding: 30px 26px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .aws-step-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(44, 76, 59, 0.08);
+    }
+
+    .aws-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--aws-surface-alt);
+      color: var(--aws-primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .aws-step-card h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      margin: 0 0 10px;
+      color: var(--aws-primary-dark);
+    }
+
+    .aws-step-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--aws-muted);
+    }
+
+    /* 4. Our Services (Images & Names) */
+    .aws-services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .aws-service-card {
+      background: var(--aws-surface);
+      border-radius: var(--aws-radius);
+      overflow: hidden;
+      border: 1px solid var(--aws-border);
+      transition: transform 0.25s ease;
+    }
+
+    .aws-service-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .aws-service-card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .aws-service-body {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .aws-service-body h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      margin: 0 0 6px;
+      color: var(--aws-primary-dark);
+    }
+
+    .aws-service-body span {
+      font-size: 0.85rem;
+      color: var(--aws-accent);
+      font-weight: 500;
+    }
+
+    /* 5. Careers / Hiring Banner (Male & Female Wellness Therapists) */
+    .aws-careers-box {
+      background: var(--aws-primary);
+      color: #ffffff;
+      border-radius: var(--aws-radius);
+      padding: 54px 48px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .aws-careers-box h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.3rem;
+      margin: 0 0 14px;
+      color: #ffffff;
+    }
+
+    .aws-careers-box p {
+      color: #dce5df;
+      margin: 0 0 22px;
+    }
+
+    .aws-role-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .aws-role-list li {
+      background: rgba(255, 255, 255, 0.09);
+      padding: 14px 18px;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      border-left: 3px solid var(--aws-accent);
+    }
+
+    /* 6. Why Choose Us */
+    .aws-why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .aws-why-item {
+      background: var(--aws-surface);
+      padding: 32px 26px;
+      border-radius: var(--aws-radius);
+      border: 1px solid var(--aws-border);
+    }
+
+    .aws-why-item h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      margin: 0 0 10px;
+      color: var(--aws-primary-dark);
+    }
+
+    .aws-why-item p {
+      margin: 0;
+      color: var(--aws-muted);
+      font-size: 0.95rem;
+    }
+
+    /* 7. Testimonials */
+    .aws-testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .aws-testimonial-card {
+      background: var(--aws-surface);
+      border: 1px solid var(--aws-border);
+      border-radius: var(--aws-radius);
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .aws-testimonial-card p {
+      font-style: italic;
+      color: var(--aws-text);
+      margin: 0 0 20px;
+      font-size: 0.96rem;
+    }
+
+    .aws-client-meta strong {
+      display: block;
+      color: var(--aws-primary-dark);
+      font-size: 0.95rem;
+    }
+
+    .aws-client-meta span {
+      font-size: 0.82rem;
+      color: var(--aws-muted);
+    }
+
+    /* 8. Contact Section & Footer */
+    .aws-contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .aws-contact-details h2 {
+      font-size: 2.35rem;
+    }
+
+    .aws-contact-details > p {
+      color: var(--aws-muted);
+      margin: 0 0 28px;
+    }
+
+    .aws-contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 20px;
+    }
+
+    .aws-contact-list li {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .aws-contact-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background-color: var(--aws-surface-alt);
+      color: var(--aws-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .aws-contact-info strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--aws-primary-dark);
+      margin-bottom: 2px;
+    }
+
+    .aws-contact-info span,
+    .aws-contact-info a {
+      font-size: 0.92rem;
+      color: var(--aws-muted);
+      text-decoration: none;
+    }
+
+    .aws-contact-info a:hover {
+      color: var(--aws-primary);
+    }
+
+    .aws-contact-form-card {
+      background: var(--aws-surface);
+      border: 1px solid var(--aws-border);
+      border-radius: var(--aws-radius);
+      padding: 36px 32px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
+    }
+
+    .aws-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .aws-form-group {
+      margin-bottom: 16px;
+    }
+
+    .aws-form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--aws-primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .aws-input,
+    .aws-select,
+    .aws-textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--aws-border);
+      border-radius: 6px;
+      background-color: var(--aws-bg);
+      color: var(--aws-text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .aws-input:focus,
+    .aws-select:focus,
+    .aws-textarea:focus {
+      outline: none;
+      border-color: var(--aws-primary);
+      background-color: #ffffff;
+    }
+
+    .aws-textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .aws-footer {
+      background-color: var(--aws-primary-dark);
+      color: #d6e0da;
+      padding: 64px 0 28px;
+    }
+
+    .aws-footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      gap: 36px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .aws-footer-brand h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.75rem;
+      color: #ffffff;
+      margin: 0 0 12px;
+    }
+
+    .aws-footer-brand p {
+      font-size: 0.9rem;
+      color: #b8c7be;
+      margin: 0;
+    }
+
+    .aws-footer h4 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.25rem;
+      color: #ffffff;
+      margin: 0 0 16px;
+    }
+
+    .aws-footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .aws-footer-links a {
+      color: #b8c7be;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s ease;
+    }
+
+    .aws-footer-links a:hover {
+      color: #e6c280;
+    }
+
+    .aws-footer-meta {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: #b8c7be;
+    }
+
+    .aws-footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: #9cb0a4;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 992px) {
+      .aws-welcome-grid,
+      .aws-careers-box,
+      .aws-contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .aws-steps-grid,
+      .aws-why-grid,
+      .aws-testimonials-grid,
+      .aws-footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .aws-services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 576px) {
+      .aws-section {
+        padding: 56px 0;
+      }
+
+      .aws-steps-grid,
+      .aws-services-grid,
+      .aws-why-grid,
+      .aws-testimonials-grid,
+      .aws-welcome-highlights,
+      .aws-form-row,
+      .aws-footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .aws-careers-box {
+        padding: 34px 24px;
+      }
+
+      .aws-contact-form-card {
+        padding: 26px 20px;
+      }
+    }
+  </style>
+</head>
+<body style="margin:0;">
+
+  <div class="aws-root">
+
+    <!-- 1. Hero Banner -->
+    <header class="aws-hero">
+      <div class="aws-hero-inner">
+        <span class="aws-eyebrow">Holistic Sanctuary &amp; Spa</span>
+        <h1>Restore Balance Through Certified Wellness Care</h1>
+        <p>Experience bespoke massage therapies, aromatherapy rituals, and restorative spa treatments delivered by certified male and female wellness specialists.</p>
+        <div class="aws-hero-actions">
+          <a href="#aws-services" class="aws-btn">Explore Treatments</a>
+          <a href="#aws-careers" class="aws-btn aws-btn-outline">Join Our Team</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Welcome Section (Left Image, Right Content) -->
+    <section id="aws-about" class="aws-section">
+      <div class="aws-container">
+        <div class="aws-welcome-grid">
+          <div class="aws-welcome-img-wrap">
+            <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=900&q=80" alt="Serene spa treatment room">
+          </div>
+          <div class="aws-welcome-content">
+            <span class="aws-eyebrow">Welcome to Aurelia</span>
+            <h2 class="aws-heading">A Quiet Retreat Designed for Mindful Recovery</h2>
+            <p>Our wellness sanctuary blends traditional therapeutic bodywork with modern hydrotherapy and botanical skincare. Every session begins with a tailored consultation to address tension, fatigue, and stress.</p>
+            <p>Whether you prefer a male or female therapist, our licensed practitioners maintain strict hygiene, privacy, and hospitality standards across every treatment suite.</p>
+            <div class="aws-welcome-highlights">
+              <div class="aws-highlight-item">
+                <strong>Certified Team</strong>
+                <span>Licensed male &amp; female therapists</span>
+              </div>
+              <div class="aws-highlight-item">
+                <strong>Organic Oils</strong>
+                <span>Cold-pressed botanical formulations</span>
+              </div>
+            </div>
+            <a href="#aws-process" class="aws-btn">How It Works</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Member & Therapist Joining Procedure (6 Blocks) -->
+    <section id="aws-process" class="aws-section aws-section-alt">
+      <div class="aws-container">
+        <div class="aws-section-header">
+          <span class="aws-eyebrow">Simple Onboarding</span>
+          <h2 class="aws-heading">Joining &amp; Booking Procedure</h2>
+          <p>Six straightforward steps to start your wellness membership or join our practitioner network.</p>
+        </div>
+        <div class="aws-steps-grid">
+          <div class="aws-step-card">
+            <span class="aws-step-num">01</span>
+            <h3>Submit Inquiry</h3>
+            <p>Complete our quick online registration form with your preferred wellness goals or practitioner credentials.</p>
+          </div>
+          <div class="aws-step-card">
+            <span class="aws-step-num">02</span>
+            <h3>Profile Verification</h3>
+            <p>Our coordinator reviews preferences, ID verification, and practitioner certifications for safety and quality.</p>
+          </div>
+          <div class="aws-step-card">
+            <span class="aws-step-num">03</span>
+            <h3>Wellness Consultation</h3>
+            <p>Discuss pressure preferences, focus areas, and therapist gender preference during a brief intake call.</p>
+          </div>
+          <div class="aws-step-card">
+            <span class="aws-step-num">04</span>
+            <h3>Plan &amp; Schedule</h3>
+            <p>Select single-session bookings or monthly wellness packages aligned with your weekly availability.</p>
+          </div>
+          <div class="aws-step-card">
+            <span class="aws-step-num">05</span>
+            <h3>Suite Preparation</h3>
+            <p>Each private suite is sanitized, climate-adjusted, and prepared with fresh linens prior to arrival.</p>
+          </div>
+          <div class="aws-step-card">
+            <span class="aws-step-num">06</span>
+            <h3>Begin Your Session</h3>
+            <p>Arrive 15 minutes early for herbal tea, enjoy your treatment, and receive post-care hydration guidance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Our Services (Images & Names) -->
+    <section id="aws-services" class="aws-section">
+      <div class="aws-container">
+        <div class="aws-section-header">
+          <span class="aws-eyebrow">Signature Menu</span>
+          <h2 class="aws-heading">Our Wellness Services</h2>
+          <p>Curated therapies performed by experienced specialists in tranquil private suites.</p>
+        </div>
+        <div class="aws-services-grid">
+          <div class="aws-service-card">
+            <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=600&q=80" alt="Deep Tissue Therapy">
+            <div class="aws-service-body">
+              <h3>Deep Tissue Therapy</h3>
+              <span>60 / 90 Mins</span>
+            </div>
+          </div>
+          <div class="aws-service-card">
+            <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80" alt="Aromatherapy Ritual">
+            <div class="aws-service-body">
+              <h3>Aromatherapy Ritual</h3>
+              <span>60 / 90 Mins</span>
+            </div>
+          </div>
+          <div class="aws-service-card">
+            <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=600&q=80" alt="Hot Stone Balance">
+            <div class="aws-service-body">
+              <h3>Hot Stone Balance</h3>
+              <span>75 Mins</span>
+            </div>
+          </div>
+          <div class="aws-service-card">
+            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80" alt="Botanical Facial Care">
+            <div class="aws-service-body">
+              <h3>Botanical Facial Care</h3>
+              <span>60 Mins</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Urgent Hiring Section (Male & Female Specialists) -->
+    <section id="aws-careers" class="aws-section aws-section-alt">
+      <div class="aws-container">
+        <div class="aws-careers-box">
+          <div>
+            <span class="aws-eyebrow" style="color:#e6c280;">Careers at Aurelia</span>
+            <h2>Now Hiring Certified Male &amp; Female Wellness Specialists</h2>
+            <p>We are expanding our spa and front-desk hospitality team. Certified massage therapists, estheticians, and guest coordinators with strong client care skills are invited to apply.</p>
+            <a href="#aws-contact" class="aws-btn" style="background-color:#b88a44; border-color:#b88a44;">Apply for Positions</a>
+          </div>
+          <ul class="aws-role-list">
+            <li><strong>Certified Spa Therapists (Male &amp; Female)</strong> — Full-time &amp; flexible shifts with fixed salary + incentives.</li>
+            <li><strong>Ayurvedic &amp; Holistic Practitioners</strong> — Minimum 1 year diploma or hands-on spa experience.</li>
+            <li><strong>Guest Relations Executives</strong> — Front-desk scheduling, client consultation, and lounge hospitality.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Why Choose Us -->
+    <section id="aws-why" class="aws-section">
+      <div class="aws-container">
+        <div class="aws-section-header">
+          <span class="aws-eyebrow">Our Standards</span>
+          <h2 class="aws-heading">Why Choose Aurelia Wellness</h2>
+          <p>Trusted by regular guests for clinical hygiene, certified expertise, and serene hospitality.</p>
+        </div>
+        <div class="aws-why-grid">
+          <div class="aws-why-item">
+            <h3>Verified Practitioners</h3>
+            <p>Every male and female therapist undergoes background screening, certification checks, and hands-on technique assessments.</p>
+          </div>
+          <div class="aws-why-item">
+            <h3>Strict Hygiene &amp; Privacy</h3>
+            <p>Single-use consumables, hospital-grade linen sanitization, and sound-insulated private suites support complete comfort.</p>
+          </div>
+          <div class="aws-why-item">
+            <h3>Personalized Pressure &amp; Care</h3>
+            <p>Treatments are adapted in real time to your muscle recovery needs, skin sensitivity, and relaxation preferences.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Testimonials -->
+    <section id="aws-testimonials" class="aws-section aws-section-alt">
+      <div class="aws-container">
+        <div class="aws-section-header">
+          <span class="aws-eyebrow">Guest Experiences</span>
+          <h2 class="aws-heading">What Our Clients Say</h2>
+          <p>Feedback from guests who visit our sanctuary for regular recovery and stress relief.</p>
+        </div>
+        <div class="aws-testimonials-grid">
+          <div class="aws-testimonial-card">
+            <p>"The deep tissue session relieved months of shoulder stiffness. Clean rooms, calm ambiance, and genuinely skilled therapists."</p>
+            <div class="aws-client-meta">
+              <strong>Ananya R.</strong>
+              <span>Regular Wellness Member</span>
+            </div>
+          </div>
+          <div class="aws-testimonial-card">
+            <p>"Booking was effortless, and having the choice of a certified male therapist for sports recovery made a huge difference after marathon training."</p>
+            <div class="aws-client-meta">
+              <strong>Karthik M.</strong>
+              <span>Endurance Runner</span>
+            </div>
+          </div>
+          <div class="aws-testimonial-card">
+            <p>"From the herbal welcome drink to the aromatherapy ritual, every detail feels thoughtful, respectful, and unhurried."</p>
+            <div class="aws-client-meta">
+              <strong>Priya S.</strong>
+              <span>Architect</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Contact Us (Details + Form) -->
+    <section id="aws-contact" class="aws-section">
+      <div class="aws-container">
+        <div class="aws-contact-grid">
+          <div class="aws-contact-details">
+            <span class="aws-eyebrow">Get In Touch</span>
+            <h2 class="aws-heading">Contact Us &amp; Book Your Visit</h2>
+            <p>Reach out to schedule a therapy session, inquire about membership packages, or submit your application for open wellness roles.</p>
+            <ul class="aws-contact-list">
+              <li>
+                <span class="aws-contact-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                </span>
+                <div class="aws-contact-info">
+                  <strong>Sanctuary Location</strong>
+                  <span>2nd Floor, Serenity Pavilion, Greenways Road, Chennai – 600028</span>
+                </div>
+              </li>
+              <li>
+                <span class="aws-contact-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                </span>
+                <div class="aws-contact-info">
+                  <strong>Phone &amp; WhatsApp</strong>
+                  <a href="tel:+919876543210">+91 98765 43210</a>
+                </div>
+              </li>
+              <li>
+                <span class="aws-contact-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                </span>
+                <div class="aws-contact-info">
+                  <strong>Email Desk</strong>
+                  <a href="mailto:care@aureliawellness.example">care@aureliawellness.example</a>
+                </div>
+              </li>
+              <li>
+                <span class="aws-contact-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </span>
+                <div class="aws-contact-info">
+                  <strong>Opening Hours</strong>
+                  <span>Monday – Sunday: 9:00 AM – 9:00 PM</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="aws-contact-form-card">
+            <form action="#" method="post">
+              <div class="aws-form-row">
+                <div class="aws-form-group" style="margin-bottom:0;">
+                  <label for="aws-name">Full Name</label>
+                  <input type="text" id="aws-name" name="name" class="aws-input" placeholder="Enter your name" required>
+                </div>
+                <div class="aws-form-group" style="margin-bottom:0;">
+                  <label for="aws-phone">Phone Number</label>
+                  <input type="tel" id="aws-phone" name="phone" class="aws-input" placeholder="+91 90000 00000" required>
+                </div>
+              </div>
+
+              <div class="aws-form-row">
+                <div class="aws-form-group" style="margin-bottom:0;">
+                  <label for="aws-email">Email Address</label>
+                  <input type="email" id="aws-email" name="email" class="aws-input" placeholder="you@example.com">
+                </div>
+                <div class="aws-form-group" style="margin-bottom:0;">
+                  <label for="aws-inquiry-type">Inquiry Purpose</label>
+                  <select id="aws-inquiry-type" name="inquiry_type" class="aws-select">
+                    <option value="booking">Spa Session Booking</option>
+                    <option value="membership">Wellness Membership</option>
+                    <option value="career">Job Application (Therapist / Staff)</option>
+                    <option value="general">General Question</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="aws-form-group">
+                <label for="aws-preference">Preferred Treatment / Therapist Preference</label>
+                <select id="aws-preference" name="preference" class="aws-select">
+                  <option value="any">No Preference / Any Certified Specialist</option>
+                  <option value="female">Certified Female Specialist</option>
+                  <option value="male">Certified Male Specialist</option>
+                </select>
+              </div>
+
+              <div class="aws-form-group">
+                <label for="aws-message">Message or Preferred Date &amp; Time</label>
+                <textarea id="aws-message" name="message" class="aws-textarea" placeholder="Tell us your preferred service, date, or career experience..."></textarea>
+              </div>
+
+              <button type="submit" class="aws-btn" style="width:100%;">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Footer -->
+    <footer class="aws-footer">
+      <div class="aws-container">
+        <div class="aws-footer-grid">
+          <div class="aws-footer-brand">
+            <h3>Aurelia Wellness</h3>
+            <p>A serene holistic sanctuary offering certified massage therapies, aromatherapy rituals, and restorative skincare with strict hygiene and personalized care.</p>
+          </div>
+
+          <div>
+            <h4>Quick Links</h4>
+            <ul class="aws-footer-links">
+              <li><a href="#aws-about">About Us</a></li>
+              <li><a href="#aws-process">Joining Procedure</a></li>
+              <li><a href="#aws-services">Wellness Services</a></li>
+              <li><a href="#aws-careers">Careers</a></li>
+              <li><a href="#aws-contact">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Treatments</h4>
+            <ul class="aws-footer-links">
+              <li><a href="#aws-services">Deep Tissue Therapy</a></li>
+              <li><a href="#aws-services">Aromatherapy Ritual</a></li>
+              <li><a href="#aws-services">Hot Stone Balance</a></li>
+              <li><a href="#aws-services">Botanical Facial Care</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Reach Us</h4>
+            <ul class="aws-footer-meta">
+              <li>2nd Floor, Serenity Pavilion, Greenways Road, Chennai</li>
+              <li>Phone: +91 98765 43210</li>
+              <li>Email: care@aureliawellness.example</li>
+              <li>Daily: 9:00 AM – 9:00 PM</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="aws-footer-bottom">
+          <span>&copy; 2026 Aurelia Wellness &amp; Spa. All rights reserved.</span>
+          <span>Privacy Policy &bull; Terms of Service &bull; Hygiene Standards</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+</body>
+</html>
